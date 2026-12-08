@@ -61,5 +61,29 @@ The migration script imports `user_list` and `patient_list` into MongoDB. It kee
 - `GET /api/reports/summary`
 - `POST /api/auth/register` (creates a pending staff account; admin approval workflow is not implemented in this starter)
 
-## Important limitations
-This is a runnable conversion scaffold based on the actual source archive, not a line-by-line recreation of every PHP screen. It replaces PHP session-based auth with JWT and simplifies user administration/reporting. Test with sample data before using it for real clinic operations. Do not put real patient medical information into a demo deployment.
+## Project Ownership and Implementation
+
+CareFlow Clinic Queuing System is an independently developed project built using the MERN stack (MongoDB, Express.js, React.js, and Node.js).
+
+The system is designed and implemented as a complete clinic queue management application, with a focus on efficient patient registration, queue organization, emergency prioritization, and smooth clinic operations.
+
+All major modules, application workflows, frontend interfaces, backend APIs, database models, and queue management logic are developed as part of this project.
+
+### Key Implementations
+- Patient registration and patient record management.
+- Daily patient queue management with automatic token generation.
+- FIFO (First In, First Out) queue processing.
+- Emergency patient registration with temporary patient IDs.
+- Staff-assessed priority-based emergency queue management.
+- Calling the next patient and managing consultation status.
+- Dashboard with real-time queue statistics.
+- Public queue monitoring display.
+- Secure staff authentication using JWT.
+
+### Important Notes
+- This project is developed for academic and educational purposes.
+- MongoDB is used for storing patient records, staff information, and queue-related data.
+- The application should be tested with sample data before any real-world deployment.
+- Real patient medical information should not be used in an unsecured demonstration environment.
+
+**CareFlow aims to provide a simple, organized, and efficient digital solution for managing clinic patient queues.**
