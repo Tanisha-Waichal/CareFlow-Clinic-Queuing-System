@@ -7,6 +7,11 @@ router.use(protect);
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 router.get('/', async (req, res, next) => {
   try {
+    // New day, new queue: close entries left over from earlier days (records are kept).
+    await Patient.updateMany(
+      { queueDate: { $lt: today() }, status: { $in: ['waiting', 'serving'] } },
+      { $set: { status: 'skipped' } }
+    );
     const filter = {};
     if (req.query.status && ['waiting','serving','completed','skipped'].includes(req.query.status)) filter.status = req.query.status;
     if (req.query.search) {

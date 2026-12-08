@@ -70,9 +70,10 @@ function App() {
   const load = useCallback(async () => {
     if (!token) return;
     try {
-      const [dash, list, serving] = await Promise.all([
+      // Load patients first: this request clears earlier days from the queue.
+      const list = await api.get('/patients');
+      const [dash, serving] = await Promise.all([
         api.get('/dashboard'),
-        api.get('/patients'),
         api.get('/queue/current'),
       ]);
       setStats(dash.data.stats);
